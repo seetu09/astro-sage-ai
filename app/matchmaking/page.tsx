@@ -605,22 +605,25 @@ export default function MatchmakingPage() {
                     {t.matchmaking.breakdown}
                   </h3>
                   <div className="space-y-3">
-                    {result.kootas.map((koota) => (
-                      <div key={koota.id} className="flex items-center gap-4 p-3 bg-[var(--hover-bg)] rounded-lg">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2">
-                            <p className="font-medium text-[var(--text-primary)]">{koota.name}</p>
-                            <span className={`px-2 py-0.5 text-xs rounded-full border ${STATUS_COLORS[koota.status]}`}>
-                              {koota.status}
-                            </span>
+                    {result.kootas.map((koota) => {
+                      // Map koota ID to translation keys
+                      const kootaKey = koota.id === 1 ? 'varna' : koota.id === 2 ? 'vashya' : koota.id === 3 ? 'tara' : koota.id === 4 ? 'yoni' : koota.id === 5 ? 'graha_maitri' : koota.id === 6 ? 'gana' : koota.id === 7 ? 'bhakoot' : 'nadi';
+                      return (
+                        <div key={koota.id} className="flex items-center gap-4 p-3 bg-[var(--hover-bg)] rounded-lg">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium text-[var(--text-primary)]">{t.matchmaking.kootas[kootaKey].name}</p>
+                              <span className={`px-2 py-0.5 text-xs rounded-full border ${STATUS_COLORS[koota.status]}`}>
+                                {t.matchmaking.quality[koota.status]}
+                              </span>
+                            </div>
+                            <p className="text-sm text-[var(--text-muted)]">{t.matchmaking.kootas[kootaKey].desc}</p>
                           </div>
-                          <p className="text-sm text-[var(--text-muted)]">{koota.description}</p>
-                        </div>
-                        <div className="text-right">
-                          <span className={`text-lg font-bold ${koota.points === koota.maxPoints ? "text-green-400" : koota.points === 0 ? "text-red-400" : "text-amber-400"}`}>
-                            {koota.points}
-                          </span>
-                          <span className="text-[var(--text-muted)]">/{koota.maxPoints}</span>
+                          <div className="text-right">
+                            <span className={`text-lg font-bold ${koota.points === koota.maxPoints ? "text-green-400" : koota.points === 0 ? "text-red-400" : "text-amber-400"}`}>
+                              {koota.points}
+                            </span>
+                            <span className="text-[var(--text-muted)]">/{koota.maxPoints}</span>
                         </div>
                         <div className="w-24 h-2 bg-[var(--border-color)] rounded-full overflow-hidden">
                           <div
