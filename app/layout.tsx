@@ -25,6 +25,7 @@ import { ToastProvider } from "./components/ToastProvider";
 import TopUpModal from "./components/TopUpModal";
 import HtmlLangSync from "./components/HtmlLangSync";
 import { LANGUAGE_COOKIE_KEY, isLanguage, type Language } from "@/lib/i18n";
+import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"] });
@@ -192,6 +193,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} ${cinzel.className} ${cormorant.className} ${plusJakarta.className} ${notoDevanagari.variable} ${notoSans.variable} font-sans text-gray-900 dark:text-gray-100`}>
         <HtmlLangSync lang={lang} />
+        <Analytics />
         {/* Pre-launch analytics placeholder — activates only when NEXT_PUBLIC_GA_ID is set.
             Swap for Plausible/PostHog by replacing this block; funnel events use lib/analytics.ts trackEvent(). */}
         {process.env.NEXT_PUBLIC_GA_ID && (

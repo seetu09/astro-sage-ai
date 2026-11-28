@@ -18,7 +18,7 @@
 //         window.dataLayer.push({ event: name, ...params });
 //     • Load GTM via the container snippet in `app/layout.tsx`.
 //
-//  3. Vercel Analytics
+//  3. Vercel Analytics ✅
 //     • Install `vercel/analytics` (already allowed as a Vercel-native dep).
 //     • Call `track(name, params)` from `import { track } from '@vercel/analytics/react'`.
 //     • Remove the window.gtag branch or gate it behind a feature flag.
@@ -40,6 +40,8 @@
 // a string event name and an optional flat params object, and is safe to call
 // even when analytics is not configured.
 
+import { track } from '@vercel/analytics/react';
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -47,7 +49,14 @@ declare global {
 }
 
 export function trackEvent(name: string, params?: Record<string, unknown>) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+  // Use Vercel Analytics track function
+  if (typeof track === 'function') {
+    track(name, params as Record<string, unknown>);
+  } else if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    // Fall back to gtag if Vercel Analytics not available (e.g., during SSR)
     window.gtag('event', name, params);
+  } else {
+    // No-op fallback
+    console.log(`Analytics event: ${name}`, params);
   }
 }
