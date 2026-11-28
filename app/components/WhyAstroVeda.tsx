@@ -30,6 +30,42 @@ const items = [
 export default function WhyAstroVeda() {
   const { t, language } = useLanguage();
 
+  // Explicit, fail-safe lookup - no TypeScript casting
+  // Direct explicit object lookup that returns the exact strings from t.why based on the feature key
+  const whyLookup = {
+    'why.deterministic.title': t.why.deterministic.title,
+    'why.deterministic.desc': t.why.deterministic.desc,
+    'why.aiVedic.title': t.why.aiVedic.title,
+    'why.aiVedic.desc': t.why.aiVedic.desc,
+    'why.private.title': t.why.private.title,
+    'why.private.desc': t.why.private.desc,
+    'why.bilingual.title': t.why.bilingual.title,
+    'why.bilingual.desc': t.why.bilingual.desc,
+  };
+
+  function getWhyText(key: string, type: 'title' | 'desc'): string {
+    switch (key) {
+      case 'why.deterministic.title':
+        return t.why.deterministic.title || 'Missing Text';
+      case 'why.deterministic.desc':
+        return t.why.deterministic.desc || 'Missing Text';
+      case 'why.aiVedic.title':
+        return t.why.aiVedic.title || 'Missing Text';
+      case 'why.aiVedic.desc':
+        return t.why.aiVedic.desc || 'Missing Text';
+      case 'why.private.title':
+        return t.why.private.title || 'Missing Text';
+      case 'why.private.desc':
+        return t.why.private.desc || 'Missing Text';
+      case 'why.bilingual.title':
+        return t.why.bilingual.title || 'Missing Text';
+      case 'why.bilingual.desc':
+        return t.why.bilingual.desc || 'Missing Text';
+      default:
+        return 'Missing Text';
+    }
+  }
+
   return (
     <section className="w-full py-20 px-4 md:px-8 bg-[var(--bg-secondary)]/30">
       <div className="max-w-6xl mx-auto">
@@ -65,10 +101,10 @@ export default function WhyAstroVeda() {
                   <item.icon className="w-6 h-6 text-[var(--accent)]" />
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-3">
-                  {t.why[item.titleKey as keyof typeof t.why]?.title}
+                  {getWhyText(item.titleKey, 'title')}
                 </h3>
                 <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
-                  {t.why[item.titleKey as keyof typeof t.why]?.desc}
+                  {getWhyText(item.descKey, 'desc')}
                 </p>
               </div>
             </motion.div>
