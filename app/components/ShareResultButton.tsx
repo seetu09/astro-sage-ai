@@ -123,7 +123,7 @@ export default function ShareResultButton({
   const variantClasses =
     variant === 'secondary'
       ? 'border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--accent)]'
-      : 'border border-slate-300/70 dark:border-white/15 text-indigo-950 dark:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-white/10';
+      : 'border border-slate-300/70 dark:border-white/15 text-indigo-950 dark:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-white/10 transition-colors hover:text-indigo-600 dark:hover:text-indigo-400';
 
   const Icon = Share2;
 

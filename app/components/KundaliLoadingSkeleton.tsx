@@ -45,7 +45,7 @@ export function SummaryBadgesSkeleton() {
 /** Skeleton mimicking the North Indian diamond chart. */
 export function ChartSkeleton() {
   return (
-    <div className="glass-card rounded-xl p-4 sm:p-6">
+    <div className="glass-card rounded-xl p-4 sm:p-6 animate-pulse">
       {/* Tab switcher placeholder */}
       <div className="flex gap-1.5 mb-4 justify-center">
         {Array.from({ length: 4 }).map((_, i) => (

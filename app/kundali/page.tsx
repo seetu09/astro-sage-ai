@@ -1199,7 +1199,7 @@ export default function KundaliPage() {
                   </div>
 
                   {/* Non-downloadable preview: interaction disabled, height capped at 300px */}
-                  <div className="max-h-[300px] overflow-hidden pointer-events-none select-none">
+                  <div className="max-h-[300px] overflow-hidden pointer-events-none select-none animate-pulse">
                     <NorthIndianChart
                       chartData={{
                         ascendantSign: signToIndex(kundliData?.ascendant),

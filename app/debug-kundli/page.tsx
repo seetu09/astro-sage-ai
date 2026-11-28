@@ -107,7 +107,7 @@ export default function DebugKundliPage() {
         <button
           onClick={fetchKundli}
           disabled={loading}
-          className="bg-blue-600 text-white px-6 py-2 rounded disabled:opacity-50 hover:bg-blue-700"
+          className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-2 rounded shadow-sm hover:shadow-glow-gold transition-all hover:bg-blue-700 dark:from-blue-500 dark:to-indigo-400 dark:text-white"
         >
           {loading ? '⏳ Generating...' : '🚀 Generate Kundli'}
         </button>
