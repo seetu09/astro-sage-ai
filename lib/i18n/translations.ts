@@ -890,6 +890,18 @@ export interface Translations {
       unauthorized: string;
     };
   };
+  stats: {
+    tests: string;
+    vedicMath: string;
+    privateData: string;
+    languages: string;
+  };
+  why: {
+    deterministic: { title: string; desc: string };
+    aiVedic: { title: string; desc: string };
+    private: { title: string; desc: string };
+    bilingual: { title: string; desc: string };
+  };
 }
 
 export const translations: Record<Language, Translations> = {
@@ -1800,6 +1812,30 @@ export const translations: Record<Language, Translations> = {
         network: 'Network error. Check your connection.',
         notFound: 'Resource not found',
         unauthorized: 'You are not authorized',
+      },
+    },
+    stats: {
+      tests: '170+ Automated Tests',
+      vedicMath: 'Deterministic Vedic Math',
+      privateData: '100% Private Birth Data',
+      languages: 'English & Hindi',
+    },
+    why: {
+      deterministic: {
+        title: 'Deterministic Vedic Math',
+        desc: 'Every birth chart is calculated using fixed, verifiable Vedic algorithms — no randomness, no fabricated results.',
+      },
+      aiVedic: {
+        title: 'AI + Ancient Wisdom',
+        desc: 'Large language models interpret your chart, grounded in real Ashtakoot Guna Milan, dasha, and dosha analysis.',
+      },
+      private: {
+        title: '100% Private Birth Data',
+        desc: 'Your birth details are stored securely behind Supabase Auth and never shared or sold.',
+      },
+      bilingual: {
+        title: 'English & Hindi',
+        desc: 'The entire app works seamlessly in both English and Hindi — choose your preferred language.',
       },
     },
     matchmaking: {
@@ -2873,6 +2909,30 @@ export const translations: Record<Language, Translations> = {
         network: 'नेटवर्क त्रुटि। अपना कनेक्शन जांचें।',
         notFound: 'संसाधन नहीं मिला',
         unauthorized: 'आप अधिकृत नहीं हैं',
+      },
+    },
+    stats: {
+      tests: '170+ स्वचालित परीक्षण',
+      vedicMath: 'निर्धारित वैदिक गणित',
+      privateData: '100% निजी जन्म विवरण',
+      languages: 'अंग्रेजी और हिन्दी',
+    },
+    why: {
+      deterministic: {
+        title: 'निर्धारित वैदिक गणित',
+        desc: 'हर जन्म कुंडली निश्चित, सत्यापन योग्य वैदिक एल्गोरिदम का उपयोग करके गणना की जाती है — कोई यादृच्छिकता नहीं, कोई fabricated परिणाम नहीं।',
+      },
+      aiVedic: {
+        title: 'AI + प्राचीन ज्ञान',
+        desc: 'बड़े भाषा मॉडल आपकी कुंडली की व्याख्या करते हैं, जो वास्तविक अष्टकूट गुण मिलान, दशा और दोष विश्लेषण पर आधारित हैं।',
+      },
+      private: {
+        title: '100% निजी जन्म विवरण',
+        desc: 'आपके जन्म विवरण सुरक्षित रूप से Supabase Auth के पीछे संग्रहीत हैं और कभी साझा या बेचे नहीं जाते।',
+      },
+      bilingual: {
+        title: 'अंग्रेजी और हिन्दी',
+        desc: 'पूरा ऐप अंग्रेजी और हिन्दी दोनों में काम करता है — अपनी पसंदीदा भाषा चुनें।',
       },
     },
     matchmaking: {

@@ -2,33 +2,33 @@
 
 import { useLanguage } from '@/app/context/LanguageContext';
 import { motion } from 'framer-motion';
-import { Users, ScrollText, Star, Globe } from 'lucide-react';
+import { CheckCircle, Calculator, Shield, Globe } from 'lucide-react';
 
 const stats = [
   {
-    icon: Users,
-    value: '10,000+',
-    label: { en: 'Users Trust Us', hi: 'उपयोगकर्ता हम पर भरोसा करते हैं' },
+    icon: CheckCircle,
+    value: '170+',
+    labelKey: 'tests',
   },
   {
-    icon: ScrollText,
-    value: '50,000+',
-    label: { en: 'Readings Delivered', hi: 'रीडिंग्स वितरित' },
+    icon: Calculator,
+    value: 'Deterministic',
+    labelKey: 'vedicMath',
   },
   {
-    icon: Star,
-    value: '4.9★',
-    label: { en: 'Average Rating', hi: 'औसत रेटिंग' },
+    icon: Shield,
+    value: '100%',
+    labelKey: 'privateData',
   },
   {
     icon: Globe,
-    value: '24/7',
-    label: { en: 'Available Worldwide', hi: 'दुनिया भर में उपलब्ध' },
+    value: '2',
+    labelKey: 'languages',
   },
 ];
 
 export default function StatsSection() {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section className="w-full py-16 px-4 md:px-8 bg-[var(--bg-secondary)]/50">
@@ -56,7 +56,7 @@ export default function StatsSection() {
                 {stat.value}
               </p>
               <p className="text-sm text-[var(--text-secondary)]">
-                {stat.label[language]}
+                {t.stats[stat.labelKey as keyof typeof t.stats]}
               </p>
             </motion.div>
           ))}

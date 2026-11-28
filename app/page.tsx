@@ -10,7 +10,7 @@ import LiveDemo from './components/LiveDemo';
 import HowItWorks from './components/HowItWorks';
 import StatsSection from './components/StatsSection';
 import KundaliPreview from './components/KundaliPreview';
-import Testimonials from './components/Testimonials';
+import WhyAstroVeda from './components/WhyAstroVeda';
 
 export default function HomePage() {
   const { t, language } = useLanguage();
@@ -105,8 +105,8 @@ export default function HomePage() {
       {/* ===== KUNDALI PREVIEW ===== */}
       <KundaliPreview />
 
-      {/* ===== TESTIMONIALS ===== */}
-      <Testimonials />
+      {/* ===== WHY ASTROVEDA ===== */}
+      <WhyAstroVeda />
 
       {/* ===== EXPLORE THE COSMOS ===== */}
       <section className="py-20 px-4">

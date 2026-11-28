@@ -149,7 +149,7 @@ export default function LiveDemo() {
           >
             <Sparkles className="w-4 h-4 text-[var(--accent)]" />
             <span className="text-sm font-medium text-[var(--accent)]">
-              {language === 'en' ? 'Live Preview' : 'लाइव पूर्वावलोकन'}
+              {language === 'en' ? 'Demo' : 'डेमो'}
             </span>
           </motion.div>
 
