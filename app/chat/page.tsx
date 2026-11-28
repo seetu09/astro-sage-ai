@@ -114,7 +114,7 @@ function ChatContent() {
   const { language, t } = useLanguage();
   const { user } = useAuth();
   const { profile } = useUserProfile();
-  const { freeMessagesLeft, walletBalance, consumeMessage, openTopUp, pendingPrompt, setPendingPrompt, clearPendingPrompt, refresh } = useWallet();
+  const { freeMessagesLeft, walletBalance, openTopUp, pendingPrompt, setPendingPrompt, clearPendingPrompt, refresh } = useWallet();
   const searchParams = useSearchParams();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -219,15 +219,6 @@ function ChatContent() {
   const handleSend = async (preset?: string) => {
     const text = (preset ?? input).trim();
     if (!text || isLoading) return;
-
-    // Paywall: consume a free question or wallet credit; block if insufficient funds
-    const result = consumeMessage();
-    if (result === 'blocked') {
-      // Store the pending prompt so it can be auto-sent after a successful wallet top-up
-      setPendingPrompt(text);
-      openTopUp();
-      return; // Preserve the typed prompt — do not clear input or send
-    }
 
     const userMessage: Message = { id: Date.now().toString(), role: 'user', content: text, timestamp: new Date() };
     setMessages((prev) => [...prev, userMessage]);
