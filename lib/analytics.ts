@@ -51,7 +51,7 @@ declare global {
 export function trackEvent(name: string, params?: Record<string, unknown>) {
   // Use Vercel Analytics track function
   if (typeof track === 'function') {
-    track(name, params as Record<string, unknown>);
+    track(name, params as any);
   } else if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     // Fall back to gtag if Vercel Analytics not available (e.g., during SSR)
     window.gtag('event', name, params);
