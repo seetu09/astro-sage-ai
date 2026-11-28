@@ -1114,12 +1114,6 @@ export const translations: Record<Language, Translations> = {
       en: 'English',
       hi: 'हिन्दी',
     },
-    why: {
-      deterministic: { title: 'Deterministic Vedic Math', desc: 'Every birth chart is calculated using fixed, verifiable Vedic algorithms — no randomness, no fabricated results.' },
-      aiVedic: { title: 'AI + Ancient Wisdom', desc: 'Large language models interpret your chart, grounded in real Ashtakoot Guna Milan, dasha, and dosha analysis.' },
-      private: { title: '100% Private Birth Data', desc: 'Your birth details are stored securely behind Supabase Auth and never shared or sold.' },
-      bilingual: { title: 'English & Hindi', desc: 'The entire app works seamlessly in both English and Hindi — choose your preferred language.' },
-    },
     installBanner: {
       title: 'Install AstroVeda App',
       subtitle: 'Get daily horoscopes & Kundali on your home screen',
