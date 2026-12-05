@@ -1873,46 +1873,46 @@ export const translations: Record<Language, Translations> = {
       inviteSubtitle: 'Share your matchmaking link with your partner on WhatsApp',
       copyLink: 'Copy Link',
       copied: 'Copied!',
-      shareWhatsApp: 'Share on WhatsApp';
+      shareWhatsApp: 'Share on WhatsApp',
     kootas: {
       varna: {
         name: 'Varna',
         desc: 'Spiritual compatibility based on the varna (caste) of the Moon signs.',
-      };
+      },
       vashya: {
         name: 'Vashya',
         desc: 'Power dynamics and mutual control in the relationship.',
-      };
+      },
       tara: {
         name: 'Tara',
         desc: 'Destiny and fortune alignment based on nakshatra positions.',
-      };
+      },
       yoni: {
         name: 'Yoni',
         desc: 'Physical and sexual compatibility based on animal instincts.',
-      };
+      },
       graha_maitri: {
         name: 'Graha Maitri',
         desc: 'Mental and emotional friendship between the ruling planets.',
-      };
+      },
       gana: {
         name: 'Gana',
         desc: 'Temperament compatibility based on divine, human, or demonic nature.',
-      };
+      },
       bhakoot: {
         name: 'Bhakoot',
         desc: 'Health, prosperity, and longevity compatibility between Moon signs.',
-      };
+      },
       nadi: {
         name: 'Nadi',
-        desc: 'Physiological and genetic compatibility based on nadi (dosha).';
-      };
-    };
+        desc: 'Physiological and genetic compatibility based on nadi (dosha).',
+      },
+    },
     quality: {
-      excellent: 'Excellent';
-      good: 'Good';
-      average: 'Average';
-      poor: 'Poor';
+      excellent: 'Excellent',
+      good: 'Good',
+      average: 'Average',
+      poor: 'Poor',
     }
   },
     loveMeter: {
@@ -3010,46 +3010,46 @@ export const translations: Record<Language, Translations> = {
       inviteSubtitle: 'अपना मिलान लिंक व्हाट्सएप पर साझा करें',
       copyLink: 'लिंक कॉपी करें',
       copied: 'कॉपी हो गया!',
-      shareWhatsApp: 'व्हाट्सएप पर साझा करें';
+      shareWhatsApp: 'व्हाट्सएप पर साझा करें',
     kootas: {
       varna: {
-        name: 'वर्ण';
-        desc: 'चंद्र राशि के varna (कaste) के आधार पर आध्यात्मिक संगतता।';
-      };
+        name: 'वर्ण',
+        desc: 'चंद्र राशि के varna (कaste) के आधार पर आध्यात्मिक संगतता।',
+      },
       vashya: {
-        name: 'वश्या';
-        desc: 'संबंध में शक्ति गतिशीलता और परस्पर नियंत्रण।';
-      };
+        name: 'वश्या',
+        desc: 'संबंध में शक्ति गतिशीलता और परस्पर नियंत्रण।',
+      },
       tara: {
-        name: 'तारा';
-        desc: 'नक्षत्र स्थितियों के आधार पर भाग्य और किस्मत का Alignment।';
-      };
+        name: 'तारा',
+        desc: 'नक्षत्र स्थितियों के आधार पर भाग्य और किस्मत का Alignment।',
+      },
       yoni: {
-        name: 'योनी';
-        desc: 'जानवरों के अंतर्ज्ञान पर आधारित शारीरिक और यौन संगतता।';
-      };
+        name: 'योनी',
+        desc: 'जानवरों के अंतर्ज्ञान पर आधारित शारीरिक और यौन संगतता।',
+      },
       graha_maitri: {
-        name: 'ग्रह मित्रि';
-        desc: 'शासन करने वाले ग्रहों के बीच मानसिक और भावनात्मक मित्रता।';
-      };
+        name: 'ग्रह मित्रि',
+        desc: 'शासन करने वाले ग्रहों के बीच मानसिक और भावनात्मक मित्रता।',
+      },
       gana: {
-        name: 'गण';
-        desc: 'दिव्य, मानवीय या दैत्यात्मक स्वभाव के आधार पर temperament संगतता।';
-      };
+        name: 'गण',
+        desc: 'दिव्य, मानवीय या दैत्यात्मक स्वभाव के आधार पर temperament संगतता।',
+      },
       bhakoot: {
-        name: 'भावकोट';
-        desc: 'चंद्र राशियों के बीच स्वास्थ्य, समृद्धि और दीर्घायु संगतता।';
-      };
+        name: 'भावकोट',
+        desc: 'चंद्र राशियों के बीच स्वास्थ्य, समृद्धि और दीर्घायु संगतता।',
+      },
       nadi: {
-        name: 'नाडी';
-        desc: 'नाड़ी (दोष) के आधार पर शारीरिक और आनुवंशिक संगतता।';
-      };
-    };
+        name: 'नाडी',
+        desc: 'नाड़ी (दोष) के आधार पर शारीरिक और आनुवंशिक संगतता।',
+      },
+    },
     quality: {
-      excellent: 'उत्कृष्ट';
-      good: 'अच्छा';
-      average: 'औसत';
-      poor: 'खराब';
+      excellent: 'उत्कृष्ट',
+      good: 'अच्छा',
+      average: 'औसत',
+      poor: 'खराब',
     }
   },
     loveMeter: {
