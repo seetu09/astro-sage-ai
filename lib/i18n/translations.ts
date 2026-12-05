@@ -642,6 +642,7 @@ export interface Translations {
     copyLink: string;
     copied: string;
     shareWhatsApp: string;
+    kootas: any;
   };
   loveMeter: {
     badge: string;
@@ -1908,12 +1909,6 @@ export const translations: Record<Language, Translations> = {
         desc: 'Physiological and genetic compatibility based on nadi (dosha).',
       },
     },
-    quality: {
-      excellent: 'Excellent',
-      good: 'Good',
-      average: 'Average',
-      poor: 'Poor',
-    }
   },
     loveMeter: {
       badge: 'Cosmic Love Meter · Relationship Synergy',
@@ -3045,12 +3040,6 @@ export const translations: Record<Language, Translations> = {
         desc: 'नाड़ी (दोष) के आधार पर शारीरिक और आनुवंशिक संगतता।',
       },
     },
-    quality: {
-      excellent: 'उत्कृष्ट',
-      good: 'अच्छा',
-      average: 'औसत',
-      poor: 'खराब',
-    }
   },
     loveMeter: {
       badge: 'कॉस्मिक लव मीटर · रिश्तों की संगति',

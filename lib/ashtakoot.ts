@@ -16,6 +16,18 @@ export interface KootaResult {
   status: "excellent" | "good" | "average" | "poor";
 }
 
+// Map koota ID to display name and description
+const kootaDetails: Record<number, { name: string; description: string }> = {
+  1: { name: "Varna", description: "Varna compatibility represents the spiritual and psychological compatibility between partners." },
+  2: { name: "Vashya", description: "Vashya compatibility indicates the influence and control each partner has over the other." },
+  3: { name: "Tara", description: "Tara compatibility represents the destiny and fortune of the relationship." },
+  4: { name: "Yoni", description: "Yoni compatibility represents the sexual and physical compatibility between partners." },
+  5: { name: "Graha Maitri", description: "Graha Maitri compatibility represents the mental and intellectual compatibility." },
+  6: { name: "Gana", description: "Gana compatibility represents the temperamental and behavioral compatibility." },
+  7: { name: "Bhakoot", description: "Bhakoot compatibility represents the health and prosperity influencing factors." },
+  8: { name: "Nadi", description: "Nadi compatibility represents the genetic and biological compatibility between partners." },
+};
+
 export interface DoshaResult {
   name: string;
   present: boolean;
@@ -173,53 +185,70 @@ function calculateNadi(male: PersonDetails, female: PersonDetails): number {
 // ─── Main Calculation Engine ──────────────────────────────────────────────
 
 export function calculateAshtakoot(male: PersonDetails, female: PersonDetails): MatchResult {
+  const kootaNames = ["Varna", "Vashya", "Tara", "Yoni", "Graha Maitri", "Gana", "Bhakoot", "Nadi"];
   const kootas: KootaResult[] = [
     {
       id: 1,
+      name: kootaNames[0],
       points: calculateVarna(male, female),
       maxPoints: 1,
+      description: kootaDetails[1].description,
       status: getStatus(calculateVarna(male, female), 1),
     },
     {
       id: 2,
+      name: kootaNames[1],
       points: calculateVashya(male, female),
       maxPoints: 2,
+      description: kootaDetails[2].description,
       status: getStatus(calculateVashya(male, female), 2),
     },
     {
       id: 3,
+      name: kootaNames[2],
       points: calculateTara(male, female),
       maxPoints: 3,
+      description: kootaDetails[3].description,
       status: getStatus(calculateTara(male, female), 3),
     },
     {
       id: 4,
+      name: kootaNames[3],
       points: calculateYoni(male, female),
       maxPoints: 4,
+      description: kootaDetails[4].description,
       status: getStatus(calculateYoni(male, female), 4),
     },
     {
       id: 5,
+      name: kootaNames[4],
       points: calculateGrahaMaitri(male, female),
       maxPoints: 5,
+      description: kootaDetails[5].description,
       status: getStatus(calculateGrahaMaitri(male, female), 5),
     },
     {
       id: 6,
+      name: kootaNames[5],
       points: calculateGana(male, female),
       maxPoints: 6,
+      description: kootaDetails[6].description,
       status: getStatus(calculateGana(male, female), 6),
     },
     {
       id: 7,
+      name: kootaNames[6],
       points: calculateBhakoot(male, female),
       maxPoints: 7,
+      description: kootaDetails[7].description,
       status: getStatus(calculateBhakoot(male, female), 7),
     },
     {
       id: 8,
+      name: kootaNames[7],
       points: calculateNadi(male, female),
       maxPoints: 8,
+      description: kootaDetails[8].description,
       status: getStatus(calculateNadi(male, female), 8),
     },
   ];
