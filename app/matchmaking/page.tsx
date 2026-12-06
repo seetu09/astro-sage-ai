@@ -115,29 +115,34 @@ export default function MatchmakingPage() {
         </div>
 
         <div className="space-y-4">
-          {result.kootas.map((koota: any) => (
-            <div key={koota.id} className="p-4 sm:p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-1">
-                  <h4 className="font-semibold text-lg">{koota.name}</h4>
-                  <span className="px-2 py-0.5 text-xs rounded-full border excellent-green bg-green-500/10 text-green-500 border-green-500/20 excellent-good bg-blue-500/10 text-blue-500 border-blue-500/20 excellent-average bg-orange-500/10 text-orange-500 border-orange-500/20 excellent-poor bg-red-500/10 text-red-500 border-red-500/20">
-                    {t.matchmaking[koota.status as keyof typeof t.matchmaking]}
-                  </span>
+          {result.kootas.map((koota: any) => {
+            const kootaKey = koota.name.toLowerCase().replace(/\s+/g, '_');
+            return (
+              <div key={koota.id} className="p-4 sm:p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-1">
+                    <h4 className="font-semibold text-lg">
+                      {t.matchmaking.kootas[kootaKey]?.name || koota.name}
+                    </h4>
+                    <span className="px-2 py-0.5 text-xs rounded-full border excellent-green bg-green-500/10 text-green-500 border-green-500/20 excellent-good bg-blue-500/10 text-blue-500 border-blue-500/20 excellent-average bg-orange-500/10 text-orange-500 border-orange-500/20 excellent-poor bg-red-500/10 text-red-500 border-red-500/20">
+                      {t.matchmaking[koota.status as keyof typeof t.matchmaking]}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    {koota.description}
+                  </p>
                 </div>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  {koota.description}
-                </p>
-              </div>
-              <div className="flex items-center gap-4 sm:w-48">
-                <span className="font-bold text-lg whitespace-nowrap">{t.matchmaking.scoreMax}</span>
-                <div className="h-2 flex-1 bg-[var(--bg-primary)] rounded-full overflow-hidden">
-                  <div className="h-full rounded-green excellent bg-green-500 excellent-blue bg-blue-500 excellent-orange bg-orange-500 excellent-red bg-red-500"
-                    style={{ width: koota.score / koota.maxScore * 100 + "%" }}
-                  />
+                <div className="flex items-center gap-4 sm:w-48">
+                  <span className="font-bold text-lg whitespace-nowrap">{t.matchmaking.scoreMax}</span>
+                  <div className="h-2 flex-1 bg-[var(--bg-primary)] rounded-full overflow-hidden">
+                    <div className="h-full rounded-green excellent bg-green-500 excellent-blue bg-blue-500 excellent-orange bg-orange-500 excellent-red bg-red-500"
+                      style={{ width: koota.points / koota.maxPoints * 100 + "%" }}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
     );
