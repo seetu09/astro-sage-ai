@@ -454,7 +454,7 @@ export default function PlaceAutocomplete({
               }}
               onKeyDown={handleKeyDown}
                placeholder={placeholder || t.placeSearch.placeholder}
-               className={inputClassName}
+               className={`w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${inputClassName}`}
                autoComplete="off"
                role="combobox"
                aria-expanded={isOpen}
@@ -464,22 +464,22 @@ export default function PlaceAutocomplete({
               required={required}
             />
             <Search
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-[#6B7280] pointer-events-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)] pointer-events-none"
               aria-hidden="true"
             />
           </div>
 
-          <p className="mt-1.5 text-xs text-slate-400 dark:text-[#6B7280]">
+          <p className="mt-1.5 text-xs text-[var(--text-muted)]">
             Tip: You can search by city name or 6-digit postal PIN code.
           </p>
 
           {/* OR divider */}
           <div className="my-3 flex items-center gap-3">
-            <div className="h-px flex-1 bg-slate-200/70 dark:bg-white/10" />
-            <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-[#6B7280]">
+            <div className="h-px flex-1 bg-[var(--border)]" />
+            <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
               OR
             </span>
-            <div className="h-px flex-1 bg-slate-200/70 dark:bg-white/10" />
+            <div className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
           <button
@@ -575,10 +575,10 @@ export default function PlaceAutocomplete({
         <ul
           id="place-autocomplete-list"
           role="listbox"
-          className="absolute top-full mt-1 z-20 w-full glass-card rounded-xl overflow-hidden shadow-lg max-h-64 overflow-y-auto scrollbar-thin"
+          className="absolute top-full mt-1 z-20 w-full bg-[var(--bg-card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-lg max-h-64 overflow-y-auto scrollbar-thin"
         >
           {isLoading && (
-            <li className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-500 dark:text-[#9CA3AF]">
+            <li className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[var(--text-muted)]">
               <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                {t.common.searching}
             </li>
@@ -589,7 +589,7 @@ export default function PlaceAutocomplete({
           )}
 
           {!isLoading && !error && results.length === 0 && (
-            <li className="px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-500 dark:text-[#9CA3AF]">
+            <li className="px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[var(--text-muted)]">
               {t.common.notFound}
             </li>
           )}
@@ -603,7 +603,7 @@ export default function PlaceAutocomplete({
                 e.preventDefault();
                 handleUseTyped();
               }}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm cursor-pointer transition-colors border-b border-slate-200/60 dark:border-white/5 last:border-0 text-violet-700 dark:text-[#FFD166] hover:bg-violet-50 dark:hover:bg-white/10"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm cursor-pointer transition-colors border-b border-[var(--border)]/60 last:border-0 text-[var(--accent)] hover:bg-[var(--bg-secondary)]"
             >
               <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span className="truncate">
@@ -627,12 +627,14 @@ export default function PlaceAutocomplete({
                     handleSelect(place);
                   }}
                   onMouseEnter={() => setActiveIndex(i)}
-                  className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm cursor-pointer transition-colors border-b border-slate-200/60 dark:border-white/5 last:border-0 ${
-                    selected ? "bg-violet-50 dark:bg-white/10" : "hover:bg-violet-50 dark:hover:bg-white/10"
+                  className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm cursor-pointer transition-colors border-b border-[var(--border)]/60 last:border-0 ${
+                    selected
+                      ? "bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+                      : "hover:bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   }`}
                 >
                   <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-violet-600 dark:text-[#FFD166]" />
-                  <span className="truncate text-indigo-950 dark:text-[#F3F4F6]">{label}</span>
+                  <span className="truncate text-[var(--text-primary)]">{label}</span>
                 </li>
               );
             })}
