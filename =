@@ -1,0 +1,121 @@
+Script started on Sun Dec  6 11:09:48 2026
+Command: 
+content = `\"use client\";
+import React, { useEffect, useState } from \"react\";
+import { motion, AnimatePresence } from \"framer-motion\";
+import { Heart, User, Sparkles, Shield, AlertTriangle, CheckCircle2, Settings2, ChevronDown, Link2, Share2 } from \"lucide-react\";
+import { calculateAshtakoot, RASHI_NAMES, NAKSHATRA_NAMES, type PersonDetails, type MatchResult } from \"@/lib/ashtakot\";
+import { deriveMoonDetails } from \"@/lib/astrology\`;
+import PlaceAutocomplete from \"@/app/components/PlaceAutocomplete\";
+import ShareCard from \"@/app/components/ShareCard\";
+import ShareResultButton from \"@/app/components/ShareResultButton\";
+import { useLanguage } from \"@/app/context/LanguageContext\";
+import { useUserProfile } from \"@/hooks/useUserProfile\";
+import { useToast } from \"@/app/components/ToastProvider\`;
+
+const VENUS_PROFILES_EN = [
+  \"They express love boldly and passionately — grand gestures,  \"They express love boldly and passionately ?
+  \"They sh  \"They sh  \"They sh  \"Tity — thoughtful gifts, comfort, and unwavering loyalty.\",
+  \"They express love with words and curiosity — playful banter, deep conversations, and mental connection.\",
+  \"They express love by nurturing — emotional care, feeding you, and creating a safe home.\",
+  \"They show love generously and proudly — praise, theatrical romance, and warm-hearted gifts.\",
+  \"They express love through service — practical help, attention to detail, and quiet devotion.\",
+  \"They express love elegantly — charm, fairness, romantic gestures, and a harmonious atmosphere.\",
+  \"They express love intensely and all-in — deep emotional merging, passion, and fierce protectiveness.\",
+  \"They express love through adventure and optimism — shared goals, honest words and big dreams.\",
+  \"They show love responsibly — commitment, long-term planning, and grounded reliability.\",
+  \"They express love as friendship first — intellectual banter, freedom and quirky surprises.\",
+  \"They express love romantically and empathetically — dreamy gestures, deep intuition, and selfless care.\",
+];
+
+const VENUS_PROFILES_HI = [
+  \"वे जुनून और साहस के साथ प्रेम व्यक्त करते हैं — भव्य इशारे, आकस्मिक आश्चर्य और सुरक्षात्मक ऊर्जा।\",
+  \"वे स्थिरता के माध्यम से स्नेह दिखाते हैं — सोच-समझकर उपहार, आराम और अटूट निष्ठा।\",
+  \"वे शब्दों और जिज्ञासा से प्रेम व्यक्त करते हैं — चंचल बातचीत, गहरी चर्चा और मानसिक जुड़ाव।\",
+  \"वे पोषण करके प्रेम व्यक्त करते हैं — भावनात्मक देखभाल, खिलाना और सुरक्षित घर बनाना।\",
+  \"वे उदारता और गर्व से प्रेम दिखाते हैं — प्रशंसा, नाटकीय रोमांस और गर्मजोशी भरे उपहार।\",
+  \"वे सेवा के माध्यम से प्रेम व्यक्त करते हैं — व्यावहारिक मदद, विवरण पर ध्यान और शांत भक्ति।\",
+  \"वे शालीनता से प्रेम व्यक्त करते हैं — आकर्षण, निष्पक्षता, रोमांटिक इशारे और सामंजस्यपूर्ण वातावरण।\",
+  \"वे तीव्रता और पूर्ण समर्पण से प्रेम व्यक्त करते हैं — गहरा भावनात्मक विलय, जुनून और प्रबल सुरक्षा।\",
+  \"वे साहस और आशावाद के माध्यम से प्रेम व्यक्त करते हैं — साझा लक्ष्य, ईमानदार शब्द और बड़े सपने।\",
+  \"वे जिम्मेदारी से प्रेम दिखाते हैं — प्रतिबद्धता, दीर्घकालिक योजना और मजबूत विश्वसनीयता।\",
+  \"वे पहले दोस्ती के रूप में प्रेम व्यक्त करते हैं — बौद्धिक बातचीत, स्वतंत्रता और अनोखे आश्चर्य।\",
+  \"वे रोमांटिक और सहानुभूतिपूर्ण ढंग से प्रेम व्यक्त करते हैं — स्वप्निल इशारे, गहरी अंतर्ज्ञान और निस्वार्थ देखभाल।\",
+];
+
+const CONFLICT_PROFILES_EN = [
+  \"They need space to cool off before discussing fights. Avoid raising your voice — a calm, direct approach wins them over.\",
+  \"They need time to process. Be patient, practical, and avoid rushing the conversation. Consistency rebuilds trust.\",
+  \"They talk things out logically. Use clear words, avoid emotional overload, and keep the discussion playful where possible.\",
+  \"They withdraw when hurt. Reassure them emotionally first — a warm hug opens the door to resolution.\",
+  \"Pride can get in the way. Acknowledge their effort before critiquing, and let them save face gracefully.\",
+  \"They overthink in silence. Gently invite them to share and validate their efforts — details matter to them.\",
+  \"They seek fairness and harmony. Stay balanced, hear both sides, and avoid public criticism at all costs.\",
+  \"Fights can intensify fast. Give them loyalty signals and avoid threats — deep trust resolves everything.\",
+  \"They prefer honest, direct confrontation. Frame conflict as a shared adventure to overcome together.\",
+  \"They go quiet and stubborn. Give them structure — clear steps, deadlines, and a solemn commitment go far.\",
+  \"They detach emotionally during conflict. Bring humor and intellectual engagement back to break the ice.\",
+  \"They absorb others feelings deeply. Be gentle, lead with empathy, and never dismiss their emotions.",
+ पहले उन्हें भावनात्मक रूप से आश्वस्त करें — एक गर्म आलिंगन समाधान का द्वार खोलता है।\",
+  \"गर्व रास्ते में आ सकता है। आलोचना से पहले उनके प्रयास को स्वीकार करें और उन्हें शालीनता से सम्मान बचाने दें।\",
+  \"वे चुपचाप अधिक सोचते हैं। धीरे से उन्हें साझा करने के लिए आमंत्रित करें और उनके प्रयासों को मान्यता दें।\",
+  \"वे निष्पक्षता और सद्भाव चाहते हैं। संतुलित रहें, दोनों पक्ष सुनें और सार्वजनिक आल�script: 
+content = `\"use client\";
+import React, { useEffect, useState } from \"react\";
+import { motion, AnimatePresence } from \"framer-motion\";
+import { Heart, User, Sparkles, Shield, AlertTriangle, CheckCircle2, Settings2, ChevronDown, Link2, Share2 } from \"lucide-react\";
+import { calculateAshtakoot, RASHI_NAMES, NAKSHATRA_NAMES, type PersonDetails, type MatchResult } from \"@/lib/ashtakot\";
+import { deriveMoonDetails } from \"@/lib/astrology\`;
+import PlaceAutocomplete from \"@/app/components/PlaceAutocomplete\";
+import ShareCard from \"@/app/components/ShareCard\";
+import ShareResultButton from \"@/app/components/ShareResultButton\";
+import { useLanguage } from \"@/app/context/LanguageContext\";
+import { useUserProfile } from \"@/hooks/useUserProfile\";
+import { useToast } from \"@/app/components/ToastProvider\`;
+
+const VENUS_PROFILES_EN = [
+  \"They express love boldly and passionately — grand gestures,  \"They express love boldly and passionately ?
+  \"They sh  \"They sh  \"They sh  \"Tity — thoughtful gifts, comfort, and unwavering loyalty.\",
+  \"They express love with words and curiosity — playful banter, deep conversations, and mental connection.\",
+  \"They express love by nurturing — emotional care, feeding you, and creating a safe home.\",
+  \"They show love generously and proudly — praise, theatrical romance, and warm-hearted gifts.\",
+  \"They express love through service — practical help, attention to detail, and quiet devotion.\",
+  \"They express love elegantly — charm, fairness, romantic gestures, and a harmonious atmosphere.\",
+  \"They express love intensely and all-in — deep emotional merging, passion, and fierce protectiveness.\",
+  \"They express love through adventure and optimism — shared goals, honest words and big dreams.\",
+  \"They show love responsibly — commitment, long-term planning, and grounded reliability.\",
+  \"They express love as friendship first — intellectual banter, freedom and quirky surprises.\",
+  \"They express love romantically and empathetically — dreamy gestures, deep intuition, and selfless care.\",
+];
+
+const VENUS_PROFILES_HI = [
+  \"वे जुनून और साहस के साथ प्रेम व्यक्त करते हैं — भव्य इशारे, आकस्मिक आश्चर्य और सुरक्षात्मक ऊर्जा।\",
+  \"वे स्थिरता के माध्यम से स्नेह दिखाते हैं — सोच-समझकर उपहार, आराम और अटूट निष्ठा।\",
+  \"वे शब्दों और जिज्ञासा से प्रेम व्यक्त करते हैं — चंचल बातचीत, गहरी चर्चा और मानसिक जुड़ाव।\",
+  \"वे पोषण करके प्रेम व्यक्त करते हैं — भावनात्मक देखभाल, खिलाना और सुरक्षित घर बनाना।\",
+  \"वे उदारता और गर्व से प्रेम दिखाते हैं — प्रशंसा, नाटकीय रोमांस और गर्मजोशी भरे उपहार।\",
+  \"वे सेवा के माध्यम से प्रेम व्यक्त करते हैं — व्यावहारिक मदद, विवरण पर ध्यान और शांत भक्ति।\",
+  \"वे शालीनता से प्रेम व्यक्त करते हैं — आकर्षण, निष्पक्षता, रोमांटिक इशारे और सामंजस्यपूर्ण वातावरण।\",
+  \"वे तीव्रता और पूर्ण समर्पण से प्रेम व्यक्त करते हैं — गहरा भावनात्मक विलय, जुनून और प्रबल सुरक्षा।\",
+  \"वे साहस और आशावाद के माध्यम से प्रेम व्यक्त करते हैं — साझा लक्ष्य, ईमानदार शब्द और बड़े सपने।\",
+  \"वे जिम्मेदारी से प्रेम दिखाते हैं — प्रतिबद्धता, दीर्घकालिक योजना और मजबूत विश्वसनीयता।\",
+  \"वे पहले दोस्ती के रूप में प्रेम व्यक्त करते हैं — बौद्धिक बातचीत, स्वतंत्रता और अनोखे आश्चर्य।\",
+  \"वे रोमांटिक और सहानुभूतिपूर्ण ढंग से प्रेम व्यक्त करते हैं — स्वप्निल इशारे, गहरी अंतर्ज्ञान और निस्वार्थ देखभाल।\",
+];
+
+const CONFLICT_PROFILES_EN = [
+  \"They need space to cool off before discussing fights. Avoid raising your voice — a calm, direct approach wins them over.\",
+  \"They need time to process. Be patient, practical, and avoid rushing the conversation. Consistency rebuilds trust.\",
+  \"They talk things out logically. Use clear words, avoid emotional overload, and keep the discussion playful where possible.\",
+  \"They withdraw when hurt. Reassure them emotionally first — a warm hug opens the door to resolution.\",
+  \"Pride can get in the way. Acknowledge their effort before critiquing, and let them save face gracefully.\",
+  \"They overthink in silence. Gently invite them to share and validate their efforts — details matter to them.\",
+  \"They seek fairness and harmony. Stay balanced, hear both sides, and avoid public criticism at all costs.\",
+  \"Fights can intensify fast. Give them loyalty signals and avoid threats — deep trust resolves everything.\",
+  \"They prefer honest, direct confrontation. Frame conflict as a shared adventure to overcome together.\",
+  \"They go quiet and stubborn. Give them structure — clear steps, deadlines, and a solemn commitment go far.\",
+  \"They detach emotionally during conflict. Bring humor and intellectual engagement back to break the ice.\",
+  \"They absorb others: File name too long
+
+Command exit status: 1
+Script done on Sun Dec  6 11:09:48 2026
