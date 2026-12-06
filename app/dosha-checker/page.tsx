@@ -128,13 +128,13 @@ export default function DoshaCheckerPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-medium mb-6">
             <Shield className="w-4 h-4" />
-            <span>{t.dosha.badge}</span>
+            <span>{t.dosha.badge ?? 'Dosha Checker'}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold font-serif text-[var(--text-primary)] mb-4">
-            {t.dosha.title}
+            {t.dosha.title ?? 'Dosha Checker'}
           </h1>
           <p className="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
-            {t.dosha.subtitle}
+            {t.dosha.subtitle ?? 'Check for Mangal Dosha and Shani Sade Sati in your birth chart with detailed remedies.'}
           </p>
         </motion.div>
 
@@ -149,10 +149,10 @@ export default function DoshaCheckerPage() {
             >
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm text-[var(--text-muted)] mb-1">{t.dosha.yourName}</label>
+                  <label className="block text-sm text-[var(--text-muted)] mb-1">{t.dosha.yourName ?? "Your Name"}</label>
                   <input
                     type="text"
-                    placeholder={t.dosha.namePlaceholder}
+                    placeholder={t.dosha.namePlaceholder ?? "Enter your name"}
                     value={form.name}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
                     className="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
@@ -163,7 +163,7 @@ export default function DoshaCheckerPage() {
                   <div>
                     <label className="flex items-center gap-2 text-sm text-[var(--text-muted)] mb-1">
                       <Calendar className="w-4 h-4 text-[var(--accent)]" />
-                      {t.dosha.dateOfBirth}
+                      {t.dosha.dateOfBirth ?? "Date of Birth"}
                     </label>
                     <input
                       type="date"
@@ -177,7 +177,7 @@ export default function DoshaCheckerPage() {
                   <div>
                     <label className="flex items-center gap-2 text-sm text-[var(--text-muted)] mb-1">
                       <Clock className="w-4 h-4 text-[var(--accent)]" />
-                      {t.dosha.timeOfBirth}
+                      {t.dosha.timeOfBirth ?? "Time of Birth"}
                     </label>
                     <input
                       type="time"
@@ -192,7 +192,7 @@ export default function DoshaCheckerPage() {
                 <div>
                   <label className="flex items-center gap-2 text-sm text-[var(--text-muted)] mb-1">
                     <MapPin className="w-4 h-4 text-blue-500" />
-                    {t.dosha.placeOfBirth}
+                    {t.dosha.placeOfBirth ?? "Place of Birth"}
                   </label>
                   <PlaceAutocomplete
                     value={form.place}
@@ -202,7 +202,7 @@ export default function DoshaCheckerPage() {
                     longitude={form.longitude}
                     onLatitudeChange={(lat) => setForm({ ...form, latitude: lat })}
                     onLongitudeChange={(lng) => setForm({ ...form, longitude: lng })}
-                    placeholder={t.dosha.placePlaceholder}
+                    placeholder={t.dosha.placePlaceholder ?? "e.g. New Delhi, India"}
                     inputClassName="w-full px-4 py-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] text-sm"
                     required
                   />
@@ -221,7 +221,7 @@ export default function DoshaCheckerPage() {
                     className="px-12 py-4 bg-gradient-to-r from-orange-500 to-red-600 text-white font-bold rounded-xl hover:from-orange-600 hover:to-red-700 transition-all disabled:opacity-50 flex items-center gap-3 text-lg"
                   >
                     <Shield className="w-6 h-6" />
-                    {loading ? t.dosha.analyzing : t.dosha.checkButton}
+                    {loading ? (t.dosha.analyzing ?? "Analyzing Chart...") : (t.dosha.checkButton ?? "Check My Doshas")}
                   </button>
                 </div>
               </form>
@@ -241,11 +241,11 @@ export default function DoshaCheckerPage() {
                     <CheckCircle2 className="w-5 h-5" />
                   )}
                   <span className="font-semibold">
-                    {result.overall.hasDosha ? t.dosha.doshasDetected : t.dosha.noMajorDoshas}
+                    {result.overall.hasDosha ? (t.dosha.doshasDetected ?? 'Doshas Detected') : (t.dosha.noMajorDoshas ?? 'No Major Doshas')}
                   </span>
                 </div>
                 <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-3">
-                  {result.overall.hasDosha ? t.dosha.remediesAvailable : t.dosha.chartClear}
+                  {result.overall.hasDosha ? (t.dosha.remediesAvailable ?? 'Remedies Available') : (t.dosha.chartClear ?? 'Your Chart is Clear')}
                 </h2>
                 <p className="text-[var(--text-secondary)] max-w-xl mx-auto">{result.overall.summary}</p>
 
@@ -285,7 +285,7 @@ export default function DoshaCheckerPage() {
                   onClick={() => setResult(null)}
                   className="mt-6 px-6 py-2 border border-[var(--border-color)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] transition-colors"
                 >
-                  {t.dosha.checkAnother}
+                  {t.dosha.checkAnother ?? "Check Another Chart"}
                 </button>
               </div>
 
@@ -294,7 +294,7 @@ export default function DoshaCheckerPage() {
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <Flame className="w-5 h-5 text-red-500" />
-                    {t.dosha.manglikTitle}
+                    {t.dosha.manglikTitle ?? 'Mangal Dosha (Manglik)'}
                   </h3>
                   <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${SEVERITY_STYLES[result.manglik.severity].badge}`}>
                     {SEVERITY_STYLES[result.manglik.severity].label.toUpperCase()}
@@ -305,7 +305,7 @@ export default function DoshaCheckerPage() {
 
                 {result.manglik.affectedHouses.length > 0 && (
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-sm text-[var(--text-muted)]">{t.dosha.affectedHouses}</span>
+                    <span className="text-sm text-[var(--text-muted)]">{t.dosha.affectedHouses ?? 'Affected Houses:'}</span>
                     {result.manglik.affectedHouses.map((house) => (
                       <span key={house} className="px-2 py-1 text-xs font-bold bg-red-500/10 text-red-500 rounded-full">
                         {language === 'hi' ? `भाव ${house}` : `House ${house}`}
@@ -316,7 +316,7 @@ export default function DoshaCheckerPage() {
 
                 {result.manglik.cancellations.length > 0 && (
                   <div className="p-4 rounded-xl bg-green-500/5 border border-green-500/20 mb-4">
-                    <p className="text-sm text-green-600 dark:text-green-400 font-medium mb-1">{t.dosha.cancellationsApplied}</p>
+                    <p className="text-sm text-green-600 dark:text-green-400 font-medium mb-1">{t.dosha.cancellationsApplied ?? 'Cancellations Applied:'}</p>
                     {result.manglik.cancellations.map((c, i) => (
                       <p key={i} className="text-sm text-[var(--text-secondary)]">• {c}</p>
                     ))}
@@ -326,7 +326,7 @@ export default function DoshaCheckerPage() {
                 <div className="p-4 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/20">
                   <p className="text-sm font-semibold text-[var(--accent)] mb-2 flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
-                    {t.dosha.remedies}
+                    {t.dosha.remedies ?? "Remedies"}
                   </p>
                   <ul className="space-y-1.5">
                     {result.manglik.remedies.map((remedy, i) => (
@@ -344,7 +344,7 @@ export default function DoshaCheckerPage() {
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <Moon className="w-5 h-5 text-indigo-500" />
-                    {t.dosha.sadeSatiTitle}
+                    {t.dosha.sadeSatiTitle ?? 'Shani Sade Sati'}
                   </h3>
                   <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${PHASE_STYLES[result.sadeSati.phase].badge}`}>
                     {PHASE_STYLES[result.sadeSati.phase].label.toUpperCase()}
@@ -371,7 +371,7 @@ export default function DoshaCheckerPage() {
                 <div className="p-4 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/20">
                   <p className="text-sm font-semibold text-[var(--accent)] mb-2 flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
-                    {t.dosha.remedies}
+                    {t.dosha.remedies ?? "Remedies"}
                   </p>
                   <ul className="space-y-1.5">
                     {result.sadeSati.remedies.map((remedy, i) => (
