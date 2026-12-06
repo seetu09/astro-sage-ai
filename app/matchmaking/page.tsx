@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/app/context/LanguageContext";
@@ -8,10 +10,10 @@ import PlaceAutocomplete from "@/app/components/PlaceAutocomplete";
 
 export default function MatchmakingPage() {
   const { t } = useLanguage();
-  
+
   const [maleDetails, setMaleDetails] = useState({ name: "", date: "", time: "", place: "" });
   const [femaleDetails, setFemaleDetails] = useState({ name: "", date: "", time: "", place: "" });
-  
+
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +50,6 @@ export default function MatchmakingPage() {
   const renderForm = () => (
     <form onSubmit={handleMatch} className="space-y-8 bg-[var(--bg-card)] p-6 sm:p-8 rounded-2xl border border-[var(--border)] shadow-lg">
       <div className="grid md:grid-cols-2 gap-8">
-        {/* Male Details */}
         <div className="space-y-4">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Heart className="w-5 h-5 text-blue-500" />
@@ -59,8 +60,6 @@ export default function MatchmakingPage() {
           <input type="time" value={maleDetails.time} onChange={(e) => setMaleDetails({ ...maleDetails, time: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)]" />
           <PlaceAutocomplete value={maleDetails.place} onChange={(place) => setMaleDetails({ ...maleDetails, place })} placeholder="Birth Place" />
         </div>
-
-        {/* Female Details */}
         <div className="space-y-4">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Heart className="w-5 h-5 text-pink-500" />
@@ -72,13 +71,11 @@ export default function MatchmakingPage() {
           <PlaceAutocomplete value={femaleDetails.place} onChange={(place) => setFemaleDetails({ ...femaleDetails, place })} placeholder="Birth Place" />
         </div>
       </div>
-
       {error && (
         <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-500 rounded-xl flex items-center gap-2 text-sm">
           <AlertCircle className="w-4 h-4" /> {error}
         </div>
       )}
-
       <button type="submit" disabled={loading} className="w-full py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-glow-gold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50">
         <Sparkles className="w-5 h-5" />
         {loading ? "Calculating..." : "Calculate Match"}
@@ -89,61 +86,12 @@ export default function MatchmakingPage() {
   const renderResult = () => {
     if (!result) return null;
 
-  const renderKnowYourPartner = () => {
-    return (
-      <div className="mt-8 p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)]">
-        <h3 className="text-xl font-semibold mb-4">Know Your Partner</h3>
-        <p className="text-sm text-[var(--text-secondary)] mb-6">
-          Share your matchmaking link with your partner on WhatsApp
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard.writeText(window.location.href);
-              alert("Copied!");
-            }}
-            className="px-6 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-sm font-medium">
-              Copy Link
-            </button>
-          <button
-            type="button"
-            onClick={() => window.open("https://wa.me/?text=" + window.location.href, "_blank")}
-            className="px-6 py-3 rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-sm font-medium">
-              <Share2 className="w-4 h-4" />
-              Share on WhatsApp
-            </button>
-          </div>
-        </div>
-      );
-  };
-
-  return (
-    <div className="min-h-screen pt-20 pb-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-serif">
-            Kundli Milan
-          </h1>
-          <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-            Compare two birth charts using traditional Ashtakoot Guna Milan (36 points) for marriage compatibility.
-          </p>
-        </motion.div>
-        
-        {renderForm()}
-
-        {result && renderResult()}
-
-      </div>
-    </div>
-  );
-}
     return (
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-12 space-y-8">
         <div className="text-center p-8 bg-[var(--bg-card)] rounded-3xl border border-[var(--border)]">
           <h2 className="text-xl text-[var(--text-secondary)] mb-2">Total Score</h2>
           <div className="text-6xl font-bold text-[var(--accent)] mb-2">
-            {result.totalScore}<span className="text-3xl text-[var(--text-secondary)]">/{result.maxScore}</span>
+            {result.totalScore}<span className="text-3xl text-[var(--text-secondary)]">{result.maxScore}</span>
           </div>
           <p className="text-lg font-medium">{result.verdict}</p>
         </div>
@@ -176,3 +124,53 @@ export default function MatchmakingPage() {
       </motion.div>
     );
   };
+
+  const renderKnowYourPartner = () => {
+    return (
+      <div className="mt-8 p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)]">
+        <h3 className="text-xl font-semibold mb-4">Know Your Partner</h3>
+        <p className="text-sm text-[var(--text-secondary)] mb-6">
+          Share your matchmaking link with your partner on WhatsApp
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              alert("Copied!");
+            }}
+            className="px-6 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-sm font-medium">
+            Copy Link
+          </button>
+          <button
+            type="button"
+            onClick={() => window.open("https://wa.me/?text=" + window.location.href, "_blank")}
+            className="px-6 py-3 rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-sm font-medium">
+            <Share2 className="w-4 h-4" />
+            Share on WhatsApp
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen pt-20 pb-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-serif">
+            Kundli Milan
+          </h1>
+          <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
+            Compare two birth charts using traditional Ashtakoot Guna Milan (36 points) for marriage compatibility.
+          </p>
+        </motion.div>
+
+        {renderForm()}
+
+        {result && renderResult()}
+
+      </div>
+    </div>
+  );
+}
