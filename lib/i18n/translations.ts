@@ -642,6 +642,8 @@ export interface Translations {
     copyLink: string;
     copied: string;
     shareWhatsApp: string;
+    poor: string;
+    scoreMax: string;
     kootas: any;
   };
   loveMeter: {
@@ -1875,6 +1877,8 @@ export const translations: Record<Language, Translations> = {
       copyLink: 'Copy Link',
       copied: 'Copied!',
       shareWhatsApp: 'Share on WhatsApp',
+      poor: 'Poor Match',
+      scoreMax: 'Score/Max',
     kootas: {
       varna: {
         name: 'Varna',
@@ -3006,6 +3010,8 @@ export const translations: Record<Language, Translations> = {
       copyLink: 'लिंक कॉपी करें',
       copied: 'कॉपी हो गया!',
       shareWhatsApp: 'व्हाट्सएप पर साझा करें',
+      poor: 'खराब मिलान',
+      scoreMax: 'स्कोर/अधिकतम',
     kootas: {
       varna: {
         name: 'वर्ण',

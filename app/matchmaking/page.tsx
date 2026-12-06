@@ -71,22 +71,22 @@ export default function MatchmakingPage() {
         <div className="space-y-4">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Heart className="w-5 h-5 text-blue-500" />
-            Groom&apos;s Details
+            {t.matchmaking.boyDetails}
           </h3>
-          <input type="text" placeholder="Name" value={maleDetails.name} onChange={(e) => setMaleDetails({ ...maleDetails, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none" />
+          <input type="text" placeholder={t.matchmaking.namePlaceholder} value={maleDetails.name} onChange={(e) => setMaleDetails({ ...maleDetails, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none" />
           <input type="date" value={maleDetails.date} onChange={(e) => setMaleDetails({ ...maleDetails, date: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)]" />
           <input type="time" value={maleDetails.time} onChange={(e) => setMaleDetails({ ...maleDetails, time: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)]" />
-          <PlaceAutocomplete value={maleDetails.place} onChange={(place) => setMaleDetails({ ...maleDetails, place })} placeholder="Birth Place" />
+          <PlaceAutocomplete value={maleDetails.place} onChange={(place) => setMaleDetails({ ...maleDetails, place })} placeholder={t.matchmaking.placePlaceholder} />
         </div>
         <div className="space-y-4">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Heart className="w-5 h-5 text-pink-500" />
-            Bride&apos;s Details
+            {t.matchmaking.girlDetails}
           </h3>
-          <input type="text" placeholder="Name" value={femaleDetails.name} onChange={(e) => setFemaleDetails({ ...femaleDetails, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none" />
+          <input type="text" placeholder={t.matchmaking.namePlaceholder} value={femaleDetails.name} onChange={(e) => setFemaleDetails({ ...femaleDetails, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none" />
           <input type="date" value={femaleDetails.date} onChange={(e) => setFemaleDetails({ ...femaleDetails, date: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)]" />
           <input type="time" value={femaleDetails.time} onChange={(e) => setFemaleDetails({ ...femaleDetails, time: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] outline-none text-[var(--text-secondary)]" />
-          <PlaceAutocomplete value={femaleDetails.place} onChange={(place) => setFemaleDetails({ ...femaleDetails, place })} placeholder="Birth Place" />
+          <PlaceAutocomplete value={femaleDetails.place} onChange={(place) => setFemaleDetails({ ...femaleDetails, place })} placeholder={t.matchmaking.placePlaceholder} />
         </div>
       </div>
       {error && (
@@ -96,7 +96,7 @@ export default function MatchmakingPage() {
       )}
       <button type="submit" disabled={loading} className="w-full py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-glow-gold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50">
         <Sparkles className="w-5 h-5" />
-        {loading ? "Calculating..." : "Calculate Match"}
+        {loading ? t.matchmaking.calculating : t.matchmaking.checkCompatibility}
       </button>
     </form>
   );
@@ -119,17 +119,17 @@ export default function MatchmakingPage() {
             <div key={koota.id} className="p-4 sm:p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-1">
-                  <h4 className="font-semibold text-lg">Koota Name</h4>
+                  <h4 className="font-semibold text-lg">{koota.name}</h4>
                   <span className="px-2 py-0.5 text-xs rounded-full border excellent-green bg-green-500/10 text-green-500 border-green-500/20 excellent-good bg-blue-500/10 text-blue-500 border-blue-500/20 excellent-average bg-orange-500/10 text-orange-500 border-orange-500/20 excellent-poor bg-red-500/10 text-red-500 border-red-500/20">
-                    Good
+                    {t.matchmaking[koota.status as keyof typeof t.matchmaking]}
                   </span>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)]">
-                  Koota description
+                  {koota.description}
                 </p>
               </div>
               <div className="flex items-center gap-4 sm:w-48">
-                <span className="font-bold text-lg whitespace-nowrap">Score/Max</span>
+                <span className="font-bold text-lg whitespace-nowrap">{t.matchmaking.scoreMax}</span>
                 <div className="h-2 flex-1 bg-[var(--bg-primary)] rounded-full overflow-hidden">
                   <div className="h-full rounded-green excellent bg-green-500 excellent-blue bg-blue-500 excellent-orange bg-orange-500 excellent-red bg-red-500"
                     style={{ width: koota.score / koota.maxScore * 100 + "%" }}
@@ -146,19 +146,19 @@ export default function MatchmakingPage() {
   const renderKnowYourPartner = () => {
     return (
       <div className="mt-8 p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)]">
-        <h3 className="text-xl font-semibold mb-4">Know Your Partner</h3>
+        <h3 className="text-xl font-semibold mb-4">{t.matchmaking.knowYourPartner}</h3>
         <p className="text-sm text-[var(--text-secondary)] mb-6">
-          Share your matchmaking link with your partner on WhatsApp
+          {t.matchmaking.inviteSubtitle}
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <button
             type="button"
             onClick={() => {
               navigator.clipboard.writeText(window.location.href);
-              alert("Copied!");
+              alert(t.matchmaking.copied);
             }}
             className="px-6 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-sm font-medium">
-            Copy Link
+            {t.matchmaking.copyLink}
           </button>
           <button
             type="button"
