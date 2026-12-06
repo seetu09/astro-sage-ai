@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { Heart, Share2, Sparkles, AlertCircle } from "lucide-react";
 import PlaceAutocomplete from "@/app/components/PlaceAutocomplete";
+import { calculateAshtakoot, type PersonDetails } from "@/lib/ashtakoot";
+import { deriveMoonDetails } from "@/lib/astrology";
 
 export default function MatchmakingPage() {
   const { t } = useLanguage();
@@ -28,18 +30,34 @@ export default function MatchmakingPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/matchmaking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          person1: maleDetails,
-          person2: femaleDetails,
-          language: "en",
-        }),
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+      const maleMoon = deriveMoonDetails(maleDetails.date, maleDetails.time, false, timezone);
+      const femaleMoon = deriveMoonDetails(femaleDetails.date, femaleDetails.time, false, timezone);
+
+      const male: PersonDetails = {
+        name: maleDetails.name,
+        rashi: maleMoon.rashi,
+        nakshatra: maleMoon.nakshatra,
+        pada: maleMoon.pada,
+      };
+      const female: PersonDetails = {
+        name: femaleDetails.name,
+        rashi: femaleMoon.rashi,
+        nakshatra: femaleMoon.nakshatra,
+        pada: femaleMoon.pada,
+      };
+
+      const res = calculateAshtakoot(male, female);
+      setResult({
+        totalScore: res.totalPoints,
+        maxScore: res.maxPoints,
+        verdict: res.verdict,
+        kootas: res.kootas.map((k) => ({
+          id: k.id,
+          score: k.points,
+          maxScore: k.maxPoints,
+        })),
       });
-      if (!res.ok) throw new Error("Failed to calculate matchmaking.");
-      const data = await res.json();
-      setResult(data);
     } catch (err: any) {
       setError(err.message || "An error occurred.");
     } finally {
