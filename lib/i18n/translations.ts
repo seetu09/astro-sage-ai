@@ -1843,8 +1843,8 @@ export const translations: Record<Language, Translations> = {
     },
     matchmaking: {
       badge: 'Kundali Milan · Ashtakoot Guna Milan',
-      title: 'Kundali Matchmaking',
-      subtitle: 'Compare two birth charts for marriage compatibility using the traditional Ashtakoot Guna Milan system (36 points).',
+      title: 'Kundli Milan',
+      subtitle: 'Compare two birth charts using traditional Ashtakoot Guna Milan (36 points) for marriage compatibility.',
       boyDetails: "Boy's Details",
       girlDetails: "Girl's Details",
       namePlaceholder: 'Name (optional)',
@@ -2977,7 +2977,7 @@ export const translations: Record<Language, Translations> = {
     matchmaking: {
       badge: 'कुंडली मिलान · अष्टकूट गुण मिलान',
       title: 'कुंडली मिलान',
-      subtitle: 'पारंपरिक अष्टकूट गुण मिलान प्रणाली (36 अंक) का उपयोग करके विवाह अनुकूलता के लिए दो जन्म कुंडलियों की तुलना करें।',
+      subtitle: 'विवाह अनुकूलता के लिए पारंपरिक अष्टकूट गुण मिलान (36 अंक) का उपयोग करके दो जन्म कुंडलियों की तुलना करें।',
       boyDetails: "लड़के का विवरण",
       girlDetails: "लड़की का विवरण",
       namePlaceholder: 'नाम (वैकल्पिक)',

@@ -177,10 +177,10 @@ export default function MatchmakingPage() {
       <div className="max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-serif">
-            Kundli Milan
+            {t.matchmaking.title}
           </h1>
           <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-            Compare two birth charts using traditional Ashtakoot Guna Milan (36 points) for marriage compatibility.
+            {t.matchmaking.subtitle}
           </p>
         </motion.div>
 
